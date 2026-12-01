@@ -2,9 +2,14 @@ const User = require('../models/User');
 const jwt = require('jsonwebtoken');
 const ActivityLog = require('../models/ActivityLog');
 
+const requireSecret = (name) => {
+  if (!process.env[name]) throw new Error(`${name} must be set in the environment`);
+  return process.env[name];
+};
+
 // Generate JWT token helper
 const generateToken = (id) => {
-  return jwt.sign({ id }, process.env.JWT_SECRET || 'secret-jwt-key-xyz-123', {
+  return jwt.sign({ id }, requireSecret('JWT_SECRET'), {
     expiresIn: '30d',
   });
 };
@@ -27,13 +32,13 @@ exports.register = async (req, res) => {
       });
     }
 
-    // Create new user
-    // Admins can be created, but default role is 'agent'
+    // Public registration always creates a sales agent. Administrators are never created
+    // from request input (use a seed script or an existing admin instead).
     const user = await User.create({
       name,
       email,
       password,
-      role: role || 'agent',
+      role: 'agent',
       tier: tier || 'Junior',
     });
 

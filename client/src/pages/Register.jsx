@@ -166,7 +166,6 @@ const Register = () => {
                   className="glass-input w-full cursor-pointer pr-8"
                 >
                   <option value="agent">Sales Agent</option>
-                  <option value="admin">Administrator</option>
                 </select>
               </div>
 

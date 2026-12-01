@@ -24,7 +24,7 @@ const protect = async (req, res, next) => {
 
   try {
     // Verify token
-    const decoded = jwt.verify(token, process.env.JWT_SECRET || 'secret-jwt-key-xyz-123');
+    const decoded = jwt.verify(token, process.env.JWT_SECRET);
 
     // Attach user to the request object
     req.user = await User.findById(decoded.id);
